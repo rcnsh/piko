@@ -340,6 +340,10 @@ public class Pref {
         return Utils.getBooleanPref(Settings.TIMELINE_HIDE_NUDGE_BUTTON);
     }
 
+    public static boolean hideUnfollowedVideos() {
+        return Utils.getBooleanPref(Settings.TIMELINE_HIDE_UNFOLLOWED_VIDEOS);
+    }
+
     public static boolean hideAds() {
         return Utils.getBooleanPref(Settings.ADS_HIDE_PROMOTED_POSTS);
     }

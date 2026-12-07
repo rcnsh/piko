@@ -95,6 +95,9 @@ public class TimelineEntry {
             if (isEntryIdRemove(entryId)) {
                 return null;
             }
+            if (HideUnfollowedVideos.shouldHide(jsonTimelineEntry)) {
+                return null;
+            }
         } catch (Exception ignored) {
         }
         return jsonTimelineEntry;
