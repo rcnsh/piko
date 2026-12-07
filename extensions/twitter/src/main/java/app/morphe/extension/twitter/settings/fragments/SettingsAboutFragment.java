@@ -150,7 +150,6 @@ public class SettingsAboutFragment extends PreferenceFragment {
         flags.put(str("piko_pref_customisation_reply_sorting"),SettingsStatus.defaultReplySortFilter);
         flags.put(str("piko_pref_force_hd"),SettingsStatus.enableForceHD);
         flags.put(str("piko_pref_hide_nudge_button"),SettingsStatus.hideNudgeButton);
-        flags.put(str("piko_pref_hide_unfollowed_videos"),SettingsStatus.hideUnfollowedVideos);
         flags.put(str("piko_pref_hide_social_proof"),SettingsStatus.hideSocialProof);
         flags.put(str("piko_pref_hide_community_badge"),SettingsStatus.hideCommBadge);
         flags.put(str("piko_title_native_translator"),SettingsStatus.nativeTranslator);

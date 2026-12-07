@@ -1085,15 +1085,6 @@ public class ScreenBuilder {
                     )
             );
         }
-        if (SettingsStatus.hideUnfollowedVideos) {
-            addPreference(category,
-                    helper.switchPreference(
-                            str("piko_pref_hide_unfollowed_videos"),
-                            str("piko_pref_hide_unfollowed_videos_desc"),
-                            Settings.TIMELINE_HIDE_UNFOLLOWED_VIDEOS
-                    )
-            );
-        }
         if (SettingsStatus.showSensitiveMedia) {
             addPreference(category,
                     helper.switchPreference(

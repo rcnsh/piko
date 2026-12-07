@@ -77,7 +77,6 @@ public class SettingsStatus {
     public static boolean nativeReaderMode = false;
     public static boolean shareImage = false;
     public static boolean hideNudgeButton = false;
-    public static boolean hideUnfollowedVideos = false;
     public static boolean hideSocialProof = false;
     public static boolean customPostFontSize = false;
     public static boolean hideCommBadge = false;
@@ -117,10 +116,6 @@ public class SettingsStatus {
     }
     public static void hideNudgeButton() {
         hideNudgeButton = true;
-    }
-
-    public static void hideUnfollowedVideos() {
-        hideUnfollowedVideos = true;
     }
     public static void removePremiumUpsell() {
         removePremiumUpsell = true;
@@ -415,7 +410,7 @@ public class SettingsStatus {
 
 
     public static boolean enableTimelineSection() {
-        return ( hidePostMetrics || hideNavbarBadge || showSourceLabel || hideCommBadge || showSensitiveMedia || hideNudgeButton || hideUnfollowedVideos || disableAutoTimelineScroll || forceTranslate || hidePromoteButton || hideCommunityNote || hideLiveThreads || hideBanner || hideInlineBmk || showPollResultsEnabled || hideImmersivePlayer || enableVidAutoAdvance || enableForceHD);
+        return ( hidePostMetrics || hideNavbarBadge || showSourceLabel || hideCommBadge || showSensitiveMedia || hideNudgeButton || disableAutoTimelineScroll || forceTranslate || hidePromoteButton || hideCommunityNote || hideLiveThreads || hideBanner || hideInlineBmk || showPollResultsEnabled || hideImmersivePlayer || enableVidAutoAdvance || enableForceHD);
     }
 
     public static boolean enableMiscSection() {
