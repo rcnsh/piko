@@ -62,6 +62,22 @@ private object CanonicalPostToStringFingerprint : Fingerprint(
     filters = listOf(string("CanonicalPost(id="), string(", author=")),
 )
 
+private object ContextualPostToStringFingerprint : Fingerprint(
+    definingClass = "Lcom/x/models/",
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
+    filters = listOf(string("ContextualPost(canonicalPost="), string(", quotedPost=")),
+)
+
+private object RepostedPostToStringFingerprint : Fingerprint(
+    definingClass = "Lcom/x/models/",
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = emptyList(),
+    filters = listOf(string("RePostedPost(canonicalPost="), string(", quotedPost=")),
+)
+
 private object FriendshipToStringFingerprint : Fingerprint(
     definingClass = "Lcom/x/models/",
     name = "toString",
@@ -118,6 +134,23 @@ val newXHideUnfollowedVideosPatch =
                 firstBooleanReadAfterLabel(friendshipMatch.originalMethod, friendshipDescriptor, "Friendship(isFollowedByMe=")
             val friendshipGetter = resolveZeroArgGetter(authorField.type, friendshipDescriptor)
 
+            val contextualMatch = ContextualPostToStringFingerprint.requireSingle("contextual post model")
+            if (contextualMatch.originalClassDef.type != postModels.contextualPostDescriptor) {
+                throw PatchException(
+                    "NewX contextual-post model disagrees with the shared resolver: " +
+                        "${contextualMatch.originalClassDef.type} vs ${postModels.contextualPostDescriptor}",
+                )
+            }
+            val quotedPostField = contextualMatch.fieldForToStringLabel(", quotedPost=")
+            val repostedMatch = RepostedPostToStringFingerprint.requireSingle("reposted post model")
+            if (repostedMatch.originalClassDef.type != postModels.contextualRepostedPostField.type) {
+                throw PatchException(
+                    "NewX reposted-post model disagrees with the shared resolver: " +
+                        "${repostedMatch.originalClassDef.type} vs ${postModels.contextualRepostedPostField.type}",
+                )
+            }
+            val repostedQuotedPostField = repostedMatch.fieldForToStringLabel(", quotedPost=")
+
             val extension = mutableClassDefBy(EXTENSION)
 
             // Timeline post item -> ContextualPost, or null when it holds something else.
@@ -141,6 +174,20 @@ val newXHideUnfollowedVideosPatch =
                 "canonicalPost",
                 postModels.contextualPostDescriptor,
                 postModels.contextualCanonicalPostField,
+            )
+            extension.patchHelper("isContextualPost", extraRegisters = 0) { value, _, _ ->
+                instanceOf(value, value, postModels.contextualPostDescriptor)
+                returnValue(value)
+            }
+            extension.patchFieldHelper(
+                "quotedPost",
+                postModels.contextualPostDescriptor,
+                quotedPostField,
+            )
+            extension.patchFieldHelper(
+                "repostedQuotedPost",
+                postModels.contextualRepostedPostField.type,
+                repostedQuotedPostField,
             )
             extension.patchFieldHelper(
                 "repostedPost",

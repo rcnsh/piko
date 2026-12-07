@@ -22,8 +22,9 @@ import app.morphe.extension.newx.settings.NewXLogger;
  * author is followed or you, so filtering there could only hide the wrong posts.
  *
  * The patch calls {@link #filter} from the timeline result constructor with the timeline type
- * and its items. A repost is judged by the reposter, so a video reposted by someone you follow
- * stays. Anything else unknown fails open.
+ * and its items. The video can be on the post, on the post it reposts, or on the post either of
+ * those quotes. The post is judged by its top-level author (the reposter or quoter), so a video
+ * someone you follow reposted or quoted stays. Anything else unknown fails open.
  *
  * The helpers below are stubs; the patch fills them in with reads of X's obfuscated models,
  * resolved at patch time from the models' toString labels.
@@ -75,10 +76,12 @@ public final class HideUnfollowedVideos {
         Object canonical = canonicalPost(contextual);
         if (canonical == null) return false;
 
-        if (!hasVideo(canonical)) {
+        if (!hasVideo(canonical) && !quotesVideo(quotedPost(contextual))) {
             Object reposted = repostedPost(contextual);
-            Object repostedCanonical = reposted == null ? null : repostedCanonicalPost(reposted);
-            if (repostedCanonical == null || !hasVideo(repostedCanonical)) return false;
+            if (reposted == null) return false;
+            Object repostedCanonical = repostedCanonicalPost(reposted);
+            boolean repostHasVideo = repostedCanonical != null && hasVideo(repostedCanonical);
+            if (!repostHasVideo && !quotesVideo(repostedQuotedPost(reposted))) return false;
         }
 
         // The top-level post's author is the reposter for a repost.
@@ -87,6 +90,13 @@ public final class HideUnfollowedVideos {
         Object friendship = authorFriendship(author);
         if (friendship == null) return false;
         return !isFollowedByMe(friendship);
+    }
+
+    /** A quoted post is a ContextualPost when available; tombstones and the like aren't. */
+    private static boolean quotesVideo(Object quoted) {
+        if (quoted == null || !isContextualPost(quoted)) return false;
+        Object canonical = canonicalPost(quoted);
+        return canonical != null && hasVideo(canonical);
     }
 
     private static boolean hasVideo(Object canonicalPost) {
@@ -112,6 +122,18 @@ public final class HideUnfollowedVideos {
     }
 
     static Object canonicalPost(Object contextualPost) {
+        return null;
+    }
+
+    static boolean isContextualPost(Object value) {
+        return false;
+    }
+
+    static Object quotedPost(Object contextualPost) {
+        return null;
+    }
+
+    static Object repostedQuotedPost(Object repostedPost) {
         return null;
     }
 
